@@ -52,7 +52,7 @@ serde_json = { version = "1.0.154", features = ["preserve_order"] }
 sysexits = "0.13.0"
 
 [dependencies.bat]
-version = "0.26.1"
+version = "0.27.0"
 default-features = false
 features = ["regex-fancy"]
 
