@@ -114,6 +114,31 @@ fn generate_from_non_existent_file() {
 }
 
 #[test]
+fn generate_bmp_ico() {
+    let out_dir = tempfile::tempdir().unwrap();
+    let out_dir = out_dir.path();
+    let input = out_dir.join("test.png");
+    let mut source = image::RgbaImage::from_pixel(48, 48, image::Rgba([255, 0, 0, 255]));
+    source.put_pixel(0, 0, image::Rgba([0, 0, 0, 0]));
+    source.put_pixel(0, 47, image::Rgba([0, 255, 0, 128]));
+    source.save(&input).unwrap();
+    command::command()
+        .arg("-o")
+        .arg(out_dir)
+        .arg("--filter")
+        .arg("nearest")
+        .arg(&input)
+        .assert()
+        .success();
+    assert_eq!(
+        image::open(out_dir.join("favicon.ico"))
+            .unwrap()
+            .into_rgba8(),
+        source
+    );
+}
+
+#[test]
 fn generate_png_ico() {
     let out_dir = tempfile::tempdir().unwrap();
     let out_dir = out_dir.path();

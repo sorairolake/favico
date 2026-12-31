@@ -24,6 +24,10 @@ project adheres to https://semver.org/[Semantic Versioning].
 
 * Bump MSRV to 1.89.0 ({pull-request-url}/482[#482])
 
+=== Fixed
+
+* Generate valid bitmap frames in ICO favicons
+
 === Removed
 
 * Remove XBM support ({pull-request-url}/508[#508])
